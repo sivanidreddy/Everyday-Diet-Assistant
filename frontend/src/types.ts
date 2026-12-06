@@ -1,0 +1,12 @@
+export type RoutineEntry = {time:string;title:string;details:string};
+export type Profile = {daily_supplies?:Record<string,number>;preparation_notes?:string; pantry_demo?:boolean; preferred_meals?:Record<string,string>;health_notes?:string; medication_notes?:string; routine?:RoutineEntry[]; routine_source?:string; routine_reviewed?:boolean; open_questions?:string[];name:string; allergies:string[]; intolerances:string[]; avoid:string[]; likes:string[]; vegetarian:boolean; cooking_minutes:number; household_size:number; equipment:string; goals:string; clinician_constraints:string; confirmed:boolean; stores:Record<string,string>};
+export type Meal = {id:string; date:string; slot:string; recipe_id:string; servings:number; cooked:boolean; eaten:boolean; prep_done:boolean};
+export type Aisle = {ingredient_id:string;store:string;branch:string;product:string;aisle:string;source:string;checked_on:string};
+export type Shopping = {ingredient_id:string;name:string;unit:string;required:number;at_home:number;buy:number;store:string;branch:string;aisle:Aisle|null};
+export type State = {revision:number;profile:Profile;pantry:Record<string,number>;plan:Meal[];shopping:Shopping[];prep:{meal_id:string;date:string;title:string;steps:string[];done:boolean}[];logs:{date:string;description:string}[];store_preferences:Record<string,string>;aisles:Aisle[]};
+export type Recipe = {id:string;name:string;slot:string;minutes:number;ingredients:Record<string,number>;steps:string[];vegetarian:boolean;servings:number};
+export type Catalog = {ingredients:{id:string;name:string;unit:string;allergens:string[];location:string}[];recipes:Recipe[];stores:string[]};
+export type Source = {id:string;title:string;url:string;evidence_type:string;published:string|null;retrieved_at:string|null;status?:string;chunks?:number};
+export type Message = {role:string;content:string;sources:Source[]};
+export type Research = {sources:Source[];refresh:{running:boolean;completed:number;total:number;current:string}};
+export type Receipt = {id:string;title:string;revision:number;created_at?:string};
