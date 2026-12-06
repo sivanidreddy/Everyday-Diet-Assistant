@@ -141,24 +141,3 @@ docker compose cp .local/meal-backup.dump db:/tmp/meal-restore.dump
 docker compose exec -T db pg_restore -U meal_local -d meal_restore_check /tmp/meal-restore.dump
 ```
 
-## Limits and future production work
-
-This is a local prototype with a production-oriented stack, not a publicly deployable
-health service. It binds to localhost and has no login. Before public deployment add
-authentication, enforced account isolation, TLS, secrets management, rate limits,
-managed backups, monitoring, and durable jobs for long research refreshes. Stop/restart
-interrupts in-progress refreshes; rerun refresh to complete them.
-
-The app does not calculate clinical calorie targets or certify diets as nutritionally
-complete. Unknown allergy labels block automatic planning. Free-text clinician
-constraints also block it because this prototype cannot validate them reliably.
-The recipe catalog cannot certify packaged-food labels or cross-contact: verify those
-yourself. Household servings are logged as a whole meal, not individual-person portions.
-Equipment is filtered by recorded appliance names; if blank, no equipment filter is applied.
-
-Store grouping follows preferences. There are no live retailer stock, pricing, aisle,
-cart, or checkout integrations. Saved aisles require an exact branch, product, source,
-and verification date. Pantry amounts are user-maintained estimates; unsupported
-unit conversions require clarification. Notifications and autonomous background
-planning are deferred. Research downloads are the only runtime external requests;
-personal context, embeddings, and inference stay local.
